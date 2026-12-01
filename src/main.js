@@ -69,6 +69,9 @@ app.innerHTML = `
         <div class="hero-actions">
           <a class="primary-button" href="#collection">استكشف المجموعة <b>←</b></a>
           <button class="play-button" id="showroomButton"><span>▶</span> جولة المعرض</button>
+          <a class="download-button" href="https://github.com/ahmedeldawly/system-cars-selles/releases/latest/download/moto-cars-drift.apk">
+            <span>⬇</span> تنزيل التطبيق
+          </a>
         </div>
       </div>
       <div class="hero-visual" id="heroVisual">
