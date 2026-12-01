@@ -1,75 +1,199 @@
-[README.md](https://github.com/user-attachments/files/35595570/README.md)
-# Classic Vehicle Dashboard
+# 🚗 MOTO-CARS DRIFT
 
-Classic Vehicle Dashboard is a production-oriented automotive dashboard for classic vehicles, built to run on Windows and Android while remaining extensible to Linux, web, and embedded hardware integrations.
+**MOTO-CARS DRIFT** هو واجهة عرض وإدارة سيارات فاخرة وسريعة مصممة للمستخدمين العرب. يعرض المشروع مجموعة مختارة من سيارات BMW وMercedes وAudi مع بيانات كل سيارة، ويسهّل تصفح المعروضات والاستفسار عبر واتساب.
 
-## Why Flutter?
+المشروع متاح حاليًا كمعاينة مباشرة عبر الرابط:
 
-Flutter was chosen because it provides:
-- fast UI rendering for full-screen dashboard views
-- native support for Windows and Android
-- custom canvas painting for analog gauges
-- a single codebase for multi-platform expansion
-- strong fit for custom automotive-style interfaces
+**🌐 [فتح المعاينة المباشرة](https://ahmedeldawly.github.io/system-cars-selles/)**
 
-## Architecture
+---
 
-The app follows a clean layered structure:
+## ✨ المميزات المتوفرة
 
-- Presentation: screens, widgets, dashboard views, settings UI
-- Domain: business rules, calculations, validation, trip logic
-- Data: SQLite repositories, local persistence, model mappings
-- Hardware: USB serial, GPS, Bluetooth, demo sensor layer
+- عرض مجموعة سيارات فاخرة تضم **BMW وMercedes وAudi**.
+- تصفية السيارات حسب العلامة التجارية.
+- البحث باسم الموديل أو الماركة أو نوع السيارة.
+- عرض تفاصيل متكاملة في نافذة منبثقة، تشمل السعر، النوع، السنة، القوة، المسافة واللون.
+- إضافة السيارات وإزالتها من قائمة المفضلة داخل الواجهة.
+- تصميم عربي كامل مع اتجاه RTL وتنسيق متجاوب لأجهزة سطح المكتب والهواتف.
+- قائمة تنقل متجاوبة للشاشات الصغيرة.
+- قسم شامل للخدمات يوضح المعاينة والتمويل والتوصيل.
+- تأثيرات حركة ثلاثية الأبعاد عند تمرير المؤشر فوق بطاقات السيارات والصورة الرئيسية.
+- روابط تواصل مباشرة عبر واتساب مع رسالة استفسار جاهزة لكل سيارة.
+- دعم تحويل الواجهة إلى تطبيق أندرويد باستخدام Capacitor.
+- نشر تلقائي لنسخة الويب على GitHub Pages عند رفع التحديثات إلى الفرع `main`.
 
-## Folder Structure
+---
 
-```text
-lib/
-  core/
-    constants/
-    localization/
-    theme/
-  data/
-    database/
-    models/
-    repositories/
-  domain/
-    calculations/
-  features/
-    dashboard/
-    settings/
-    vehicle_setup/
-  main.dart
-  app.dart
-```
+## 🛠 التقنيات والأدوات المستخدمة
 
-## Database Schema
+| التقنية | الاستخدام |
+|---|---|
+| HTML5 | الهيكل الأساسي لصفحة التطبيق |
+| CSS3 | التنسيق، التجاوب، الحركة والتأثيرات البصرية |
+| JavaScript | عرض البيانات والتصفية والبحث والمفضلة والتفاعلات |
+| Vite | تشغيل المشروع محليًا وبناء نسخة الإنتاج |
+| Capacitor 7 | تحويل الواجهة إلى تطبيق أندرويد |
+| Android / Gradle | مشروع تطبيق أندرويد الأصلي |
+| GitHub Actions | بناء ونشر نسخة الويب تلقائيًا |
+| GitHub Pages | استضافة المعاينة العامة للمشروع |
 
-The app starts with the following persistent tables:
+---
 
-- vehicles
-- fuel_records
-- trips
-- settings
-- calibration
-- sensor_logs
+## 📋 متطلبات التشغيل
 
-## Default Behavior
+- Node.js إصدار 20 أو أحدث.
+- npm، الذي يأتي عادةً مع Node.js.
+- لتشغيل نسخة الأندرويد: Android Studio وAndroid SDK وJDK متوافقين مع المشروع.
 
-- Default units: km, liters, L/100km
-- Default fuel types: Octane 80, Octane 92, Octane 95, Octane 98
-- Default currency: EGP
-- Demo mode is enabled for testing without hardware
+---
 
-## Run
+## 🚀 التشغيل المحلي
 
-After Flutter is installed, run:
+1. انتقل إلى مجلد المشروع:
 
 ```bash
-flutter pub get
-flutter run
+cd "system-cars-selles"
 ```
 
-## Phase 1 Status
+2. ثبّت الحزم:
 
-This repository currently includes the project skeleton, architecture baseline, base models, SQLite database layer, fuel calculations, and a starter dashboard + setup flow.
+```bash
+npm install
+```
+
+أو استخدم ملف الأقفال لضمان تثبيت الإصدارات المتوافقة:
+
+```bash
+npm ci
+```
+
+3. شغّل خادم التطوير:
+
+```bash
+npm run dev
+```
+
+سيوفر Vite رابطًا محليًا للمشروع، وعادةً يكون على المنفذ `5173` ما لم يكن مستخدمًا.
+
+4. لمعاينة النسخة المبنية محليًا:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 🌐 بناء نسخة الويب
+
+بناء نسخة الإنتاج مع مسار GitHub Pages:
+
+```bash
+npm run build
+```
+
+تُخزن نواتج البناء في مجلد `dist`. مسار النشر الأساسي مضبوط لمشروع GitHub Pages باسم:
+
+```text
+/system-cars-selles/
+```
+
+---
+
+## 🤖 تشغيل وبناء نسخة الأندرويد
+
+المشروع يحتوي بالفعل على مشروع Android داخل مجلد `android` ومعرف تطبيق:
+
+```text
+com.royalmotors.showroom
+```
+
+1. ابْنِ الويب ثم انقل نواتج البناء إلى مشروع الأندرويد:
+
+```bash
+npm run android
+```
+
+الأمر ينفذ بناء الويب عبر Vite ثم:
+
+```bash
+npx cap sync android
+```
+
+2. افتح مشروع الأندرويد في Android Studio:
+
+```bash
+npx cap open android
+```
+
+أو افتح مجلد `android` مباشرةً من Android Studio، ثم شغّل التطبيق على محاكٍ أو جهاز فعلي.
+
+3. لبناء نسخة APK Debug من سطر الأوامر:
+
+```bash
+cd android
+gradlew.bat assembleDebug
+```
+
+تظهر النسخة المبنية عادةً في:
+
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## 📁 هيكل المجلدات
+
+```text
+system-cars-selles/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml   # بناء ونشر GitHub Pages
+├── android/
+│   ├── app/
+│   │   └── src/main/          # كود Android والموارد والواجهة المدمجة
+│   ├── gradle/
+│   ├── build.gradle
+│   ├── settings.gradle
+│   └── gradlew.bat
+├── public/
+│   └── cars/                  # صور سيارات Mercedes
+├── src/
+│   ├── main.js                # بيانات السيارات والمنطق والتفاعلات
+│   ├── style.css              # التصميم والتجاوب والحركات
+│   ├── brand-preview.png
+│   └── app-icon.png
+├── capacitor.config.json      # إعدادات تطبيق Capacitor
+├── index.html                 # نقطة إدخال الصفحة
+├── package.json               # الحزم والأوامر
+├── package-lock.json
+└── README.md
+```
+
+---
+
+## 🔄 النشر إلى GitHub Pages
+
+تم ضبط GitHub Actions للنشر تلقائيًا عند:
+
+- رفع تحديثات إلى الفرع `main`.
+- تشغيل سير العمل يدويًا من تبويب **Actions** في مستودع GitHub.
+
+يسير سير العمل عبر الخطوات التالية:
+
+1. إعداد Node.js.
+2. تثبيت الحزم باستخدام `npm ci`.
+3. بناء المشروع باستخدام `npm run build`.
+4. رفع مجلد `dist`.
+5. نشره إلى بيئة GitHub Pages.
+
+---
+
+## 📄 معلومات المشروع
+
+- **اسم التطبيق:** MOTO-CARS DRIFT
+- **اسم الحزمة الأندرويدية:** `com.royalmotors.showroom`
+- **الإصدار:** `1.0.0`
+- **الواجهة:** عربية واتجاه RTL
